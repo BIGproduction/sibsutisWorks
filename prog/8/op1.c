@@ -38,14 +38,14 @@ int main(void) {
                 printf("введите размер массива (1..%d): ", MAX_SIZE);
                 size_t new_size;
                 if (scanf("%zu", &new_size) != 1 || new_size == 0) {
-                    printf("некорректный размер.\n");
+                    printf("некорректный размер\n");
                     clear_input_buffer();
                     break;
                 }
                 clear_input_buffer();
 
                 if (new_size > MAX_SIZE) {
-                    printf("слишком большой размер (макс %d).\n", MAX_SIZE);
+                    printf("слишком большой размер (макс %d)\n", MAX_SIZE);
                     break;
                 }
                 size = new_size;
@@ -55,24 +55,24 @@ int main(void) {
 
             case 'b': {
                 if (size == 0) {
-                    printf("сначала задайте размер (пункт a).\n");
+                    printf("сначала задайте размер\n");
                     break;
                 }
                 printf("введите %zu целых чисел:\n", size);
                 for (size_t i = 0; i < size; i++) {
                     if (scanf("%d", arr + i) != 1) {
-                        printf("ошибка при вводе элемента.\n");
+                        printf("ошибка при вводе элемента\n");
                         clear_input_buffer();
                         break;
                     }
                 }
                 clear_input_buffer();
-                printf("готово.\n");
+                printf("готово\n");
                 break;
             }
 
             case 'c': {
-                if (size == 0) { printf("массив не создан.\n"); break; }
+                if (size == 0) { printf("массив не создан\n"); break; }
                 printf("индекс\tзначение\tадрес\n");
                 for (size_t i = 0; i < size; i++) {
                     printf("%zu\t%d\t\t%p\n",
@@ -82,7 +82,7 @@ int main(void) {
             }
 
             case 'd': {
-                if (size == 0) { printf("массив пуст.\n"); break; }
+                if (size == 0) { printf("массив пуст\n"); break; }
                 int k;
                 printf("введите k: ");
                 if (scanf("%d", &k) != 1) { clear_input_buffer(); break; }
@@ -90,9 +90,9 @@ int main(void) {
 
                 int count = find_indices_above_k(arr, size, k, temp_indices);
                 if (count == -1) {
-                    printf("ошибка (неверные аргументы).\n");
+                    printf("ошибка (неверные аргументы)\n");
                 } else if (count == 0) {
-                    printf("элементов больше %d нет.\n", k);
+                    printf("элементов больше %d нет\n", k);
                 } else {
                     printf("найдено %d индексов > %d: ", count, k);
                     for (int i = 0; i < count; i++) printf("%d ", temp_indices[i]);
@@ -102,13 +102,13 @@ int main(void) {
             }
 
             case 'e': {
-                if (size == 0) { printf("массив пуст.\n"); break; }
+                if (size == 0) { printf("массив пуст\n"); break; }
 
                 int count = find_indices_between_min_max(arr, size, temp_indices);
                 if (count == -1) {
-                    printf("ошибка: массив слишком мал.\n");
+                    printf("ошибка: массив слишком мал\n");
                 } else if (count == 0) {
-                    printf("между min и max нет элементов.\n");
+                    printf("между min и max нет элементов\n");
                 } else {
                     printf("индексы между min и max: ");
                     for (int i = 0; i < count; i++) printf("%d ", temp_indices[i]);
@@ -118,7 +118,7 @@ int main(void) {
             }
 
             case 'f': {
-                if (size == 0) { printf("массив пуст.\n"); break; }
+                if (size == 0) { printf("массив пуст\n"); break; }
                 int k;
                 printf("введите k: ");
                 if (scanf("%d", &k) != 1) { clear_input_buffer(); break; }
@@ -130,7 +130,7 @@ int main(void) {
             }
 
             case 'g':
-                printf("выход.\n");
+                printf("выход\n");
                 return 0;
 
             default:
