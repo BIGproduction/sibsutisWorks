@@ -1,14 +1,13 @@
 #include <stdio.h>
 
 int main() {
-    char name[50]; // Массив символов для имени
-
-    printf("как тебя зовут? ");
-    scanf("%s", name); // Без &, читаем строку
+    char name[50];
+    printf("как тебя зовут?\n");
+    scanf("%s", name);
 
     int age;
-    printf("приятно познакомиться %s, а сколько тебе лет? ", name); // %s для строки
-    scanf("%d", &age); // С &, читаем число
+    printf("приятно познакомиться %s, а сколько тебе лет?\n", name);
+    scanf("%d", &age);
 
     printf("ого, целых %d лет\n", age);
 
