@@ -10,7 +10,7 @@ int main() {
     num1 = 10;
     num2 = 5;
 
-    printf("sum = num1 + num2", num1, num2);
+    printf("sum = %d + %d", num1, num2);
 
     return 0;
 }
