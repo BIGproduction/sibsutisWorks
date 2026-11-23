@@ -7,7 +7,7 @@ int main() {
 
     int age;
     printf("приятно познакомиться %c, а сколько тебе лет?\n", name);
-    scanf("%d", age);
+    scanf("%d", &age);
 
     printf("ого, целых %d лет", age);
 
