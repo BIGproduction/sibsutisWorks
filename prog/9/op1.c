@@ -19,7 +19,7 @@ int main(void) {
         printf("\n--- меню ---\n");
         printf("a - задать размеры матрицы\n");
         printf("b - заполнить матрицу\n");
-        printf("c - представление матрицы\n");
+        printf("c - показать матрицу\n"); // немного поменял текст
         printf("d - [функция 1] индексы минимального элемента\n");
         printf("e - [функция 2] сумма элементов > k\n");
         printf("f - [функция 3] индексы последнего положительного элемента\n");
@@ -72,13 +72,15 @@ int main(void) {
 
             case 'c': {
                 if (rows == 0 || cols == 0) { printf("матрица не создана\n"); break; }
-                printf("индекс (i,j)\tзначение\tадрес\n");
+                printf("\nматрица %zu x %zu:\n", rows, cols);
                 for (size_t i = 0; i < rows; i++) {
                     for (size_t j = 0; j < cols; j++) {
-                        printf("(%zu, %zu)\t\t%d\t\t%p\n",
-                               i, j, *(arr + i * cols + j), (void *)(arr + i * cols + j));
+                        // Печатаем элемент с шириной поля 4, чтобы столбцы не "ехали"
+                        printf("%4d ", *(arr + i * cols + j));
                     }
+                    printf("\n"); // переход на новую строку после каждого ряда
                 }
+                printf("\n");
                 break;
             }
 
