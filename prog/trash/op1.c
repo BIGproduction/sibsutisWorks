@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "myarrfunc.h"
+#include "matrixfunc.h"
 
 #define MAX_SIZE 1000
 
