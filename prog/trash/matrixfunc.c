@@ -1,4 +1,4 @@
-#include "myarrfunc.h"
+#include "matrixfunc.h"
 #include <stddef.h>
 
 // функция 1:
