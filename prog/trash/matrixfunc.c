@@ -1,63 +1,58 @@
 #include "matrixfunc.h"
 #include <stddef.h>
 
-// функция 1:
-int find_indices_above_k(int *arr, size_t n, int k, int *indices) {
-    if (arr == NULL || indices == NULL) return -1;
-    
-    int count = 0;
-    for (size_t i = 0; i < n; i++) {
-        if (*(arr + i) > k) {
-            *(indices + count) = (int)i;
-            count++;
+// функция 1 (задание 4)
+int find_min_element_indices(int *mat, size_t rows, size_t cols, size_t *row_res, size_t *col_res) {
+    if (mat == NULL || row_res == NULL || col_res == NULL || rows == 0 || cols == 0)
+    return 0;
+
+    int min_val = *mat;
+    row_res = 0;
+    col_res = 0;
+
+    for (size_t i = 0; i < rows; i++) {
+        for (size_t j = 0; j < cols; j++) {
+            int current = *(mat + i * cols + j);
+            if (current < min_val) {
+                min_val = current;
+                *row_res = i;
+                *col_res = j;
+            }
         }
     }
-    return count;
+    return 1;
 }
 
-// функция 2
-int find_indices_between_min_max(int *arr, size_t n, int *indices) {
-    if (arr == NULL || indices == NULL || n < 2) return -1;
+// функция 2 (задание 15)
+long long sum_elements_above_k(int *mat, size_t rows, size_t cols, int k) {
+    if (mat == NULL)
+    return 0;
 
-    int min_val = *arr;
-    int max_val = *arr;
-    size_t min_idx = 0;
-    size_t max_idx = 0;
-
-    for (size_t i = 1; i < n; i++) {
-        if (*(arr + i) < min_val) {
-            min_val = *(arr + i);
-            min_idx = i;
-        }
-        if (*(arr + i) > max_val) {
-            max_val = *(arr + i);
-            max_idx = i;
-        }
-    }
-
-    size_t start = (min_idx < max_idx) ? min_idx : max_idx;
-    size_t end = (min_idx < max_idx) ? max_idx : min_idx;
-
-    if (end - start <= 1) return 0;
-
-    int count = 0;
-
-    for (size_t i = start + 1; i < end; i++) {
-        *(indices + count) = (int)i;
-        count++;
-    }
-    return count;
-}
-
-// функция 3
-long long sum_elements_above_k(int *arr, size_t n, int k) {
-    if (arr == NULL) return 0;
-    
     long long sum = 0;
-    for (size_t i = 0; i < n; i++) {
-        if (*(arr + i) > k) {
-            sum += *(arr + i);
+    for (size_t i = 0; i < rows; i++) {
+        for (size_t j = 0; j < cols; j++) {
+            if (*(mat + i * cols + j) > k) {
+                sum += *(mat + i * cols + j);
+            }
         }
     }
     return sum;
+}
+
+// функиця 3 (задание 23)
+int find_last_positive_indices(int *mat, size_t rows, size_t cols, size_t *row_res, size_t *col_res) {
+    if (mat == NULL || row_res == NULL || col_res == NULL)
+    return 0;
+
+    int found = 0;
+    for (size_t i = 0; i < rows; i++) {
+        for (size_t j = 0; j < cols; j++) {
+            if (*(mat + i * cols + j) > 0) {
+                *row_res = i;
+                *col_res = j;
+                found = 1;
+            }
+        }
+    }
+    return found;
 }

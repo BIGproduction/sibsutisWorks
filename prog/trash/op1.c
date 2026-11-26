@@ -6,23 +6,23 @@
 
 void clear_input_buffer(void) {
     int c;
-    while ((c = getchar()) != '\n' && c != EOF) { }
+    while ((c = getchar()) != '\n' && c != EOF) {}
 }
 
 int main(void) {
     int arr[MAX_SIZE];
-    int temp_indices[MAX_SIZE];
-    size_t size = 0;
+    size_t rows = 0, cols = 0;
+    size_t total_size = 0;
     char cmd;
 
     while (1) {
         printf("\n--- меню ---\n");
-        printf("a - задать размер массива\n");
-        printf("b - заполнить массив\n");
-        printf("c - представление массива (значения, адреса)\n");
-        printf("d - [функция 1] индексы элементов > k\n");
-        printf("e - [функция 2] индексы между min и max\n");
-        printf("f - [функция 3] сумма элементов > k\n");
+        printf("a - задать размеры матрицы\n");
+        printf("b - заполнить матрицу\n");
+        printf("c - показать матрицу\n");
+        printf("d - [функция 1] индексы минимального элемента\n");
+        printf("e - [функция 2] сумма элементов > k\n");
+        printf("f - [функция 3] индексы последнего положительного элемента\n");
         printf("g - выход\n");
         printf("выберите пункт: ");
 
@@ -35,33 +35,32 @@ int main(void) {
         switch (cmd) {
 
             case 'a': {
-                printf("введите размер массива (1..%d): ", MAX_SIZE);
-                size_t new_size;
-                if (scanf("%zu", &new_size) != 1 || new_size == 0) {
-                    printf("некорректный размер\n");
-                    clear_input_buffer();
-                    break;
+                printf("введите количество строк: ");
+                if (scanf("%zu", &rows) != 1 || rows == 0 || rows > 100) {
+                    printf("некорректно\n"); clear_input_buffer(); rows = 0; break;
+                }
+                printf("введите количество столбцов: ");
+                if (scanf("%zu", &cols) != 1 || cols == 0 || cols > 100) {
+                    printf("некорректно\n"); clear_input_buffer(); rows = 0; break;
                 }
                 clear_input_buffer();
-
-                if (new_size > MAX_SIZE) {
-                    printf("слишком большой размер (макс %d)\n", MAX_SIZE);
+                
+                total_size = rows * cols;
+                if (total_size > MAX_SIZE) {
+                    printf("слишком большая матрица (макс %d)\n", MAX_SIZE);
+                    rows = 0; cols = 0;
                     break;
                 }
-                size = new_size;
-                printf("размер массива = %zu.\n", size);
+                printf("матрица %zu x %zu задана.\n", rows, cols);
                 break;
             }
 
             case 'b': {
-                if (size == 0) {
-                    printf("сначала задайте размер\n");
-                    break;
-                }
-                printf("введите %zu целых чисел:\n", size);
-                for (size_t i = 0; i < size; i++) {
+                if (rows == 0 || cols == 0) { printf("сначала задайте размеры\n"); break; }
+                printf("введите %zu целых чисел (построчно):\n", total_size);
+                for (size_t i = 0; i < total_size; i++) {
                     if (scanf("%d", arr + i) != 1) {
-                        printf("ошибка при вводе элемента\n");
+                        printf("ошибка ввода\n");
                         clear_input_buffer();
                         break;
                     }
@@ -72,60 +71,52 @@ int main(void) {
             }
 
             case 'c': {
-                if (size == 0) { printf("массив не создан\n"); break; }
-                printf("индекс\tзначение\tадрес\n");
-                for (size_t i = 0; i < size; i++) {
-                    printf("%zu\t%d\t\t%p\n",
-                           i, *(arr + i), (void *)(arr + i));
+                if (rows == 0 || cols == 0) { printf("матрица не создана\n"); break; }
+                printf("\nматрица %zu x %zu:\n", rows, cols);
+                for (size_t i = 0; i < rows; i++) {
+                    for (size_t j = 0; j < cols; j++) {
+                        // Печатаем элемент с шириной поля 4, чтобы столбцы не "ехали"
+                        printf("%4d ", *(arr + i * cols + j));
+                    }
+                    printf("\n"); // переход на новую строку после каждого ряда
                 }
+                printf("\n");
                 break;
             }
 
             case 'd': {
-                if (size == 0) { printf("массив пуст\n"); break; }
-                int k;
-                printf("введите k: ");
-                if (scanf("%d", &k) != 1) { clear_input_buffer(); break; }
-                clear_input_buffer();
+                if (rows == 0 || cols == 0) { printf("матрица не создана\n"); break; }
 
-                int count = find_indices_above_k(arr, size, k, temp_indices);
-                if (count == -1) {
-                    printf("ошибка (неверные аргументы)\n");
-                } else if (count == 0) {
-                    printf("элементов больше %d нет\n", k);
-                } else {
-                    printf("найдено %d индексов > %d: ", count, k);
-                    for (int i = 0; i < count; i++) printf("%d ", temp_indices[i]);
-                    printf("\n");
+                size_t min_row, min_col;
+                if (find_min_element_indices(arr, rows, cols, &min_row, &min_col)) {
+                    printf("минимальный элемент: %d\n", *(arr + min_row * cols + min_col));
+                    printf("индексы: строка = %zu, столбец = %zu\n", min_row, min_col);
                 }
                 break;
             }
 
             case 'e': {
-                if (size == 0) { printf("массив пуст\n"); break; }
-
-                int count = find_indices_between_min_max(arr, size, temp_indices);
-                if (count == -1) {
-                    printf("ошибка: массив слишком мал\n");
-                } else if (count == 0) {
-                    printf("между min и max нет элементов\n");
-                } else {
-                    printf("индексы между min и max: ");
-                    for (int i = 0; i < count; i++) printf("%d ", temp_indices[i]);
-                    printf("\n");
-                }
-                break;
-            }
-
-            case 'f': {
-                if (size == 0) { printf("массив пуст\n"); break; }
+                if (rows == 0 || cols == 0) { printf("матрица пуста\n"); break; }
                 int k;
                 printf("введите k: ");
                 if (scanf("%d", &k) != 1) { clear_input_buffer(); break; }
                 clear_input_buffer();
 
-                long long sum = sum_elements_above_k(arr, size, k);
+                long long sum = sum_elements_above_k(arr, rows, cols, k);
                 printf("сумма элементов > %d = %lld\n", k, sum);
+                break;
+            }
+
+            case 'f': {
+                if (rows == 0 || cols == 0) { printf("матрица пуста\n"); break; }
+
+                size_t last_row, last_col;
+                if (find_last_positive_indices(arr, rows, cols, &last_row, &last_col)) {
+                    printf("последний положительный: %d\n", *(arr + last_row * cols + last_col));
+                    printf("индексы: строка = %zu, столбец = %zu\n", last_row, last_col);
+                } else {
+                    printf("положительных элементов нет\n");
+                }
                 break;
             }
 
