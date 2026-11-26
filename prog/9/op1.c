@@ -27,7 +27,10 @@ int main(void) {
         printf("выберите пункт: ");
 
         if (scanf(" %c", &cmd) != 1) {
-            if (feof(stdin)) { printf("\nEOF. выход.\n"); break; }
+            if (feof(stdin)) {
+                printf("\nEOF. выход.\n");
+                break;
+            }
             clear_input_buffer();
             continue;
         }
@@ -37,11 +40,17 @@ int main(void) {
             case 'a': {
                 printf("введите количество строк: ");
                 if (scanf("%zu", &rows) != 1 || rows == 0 || rows > 100) {
-                    printf("некорректно\n"); clear_input_buffer(); rows = 0; break;
+                    printf("некорректно\n");
+                    clear_input_buffer();
+                    rows = 0;
+                    break;
                 }
                 printf("введите количество столбцов: ");
                 if (scanf("%zu", &cols) != 1 || cols == 0 || cols > 100) {
-                    printf("некорректно\n"); clear_input_buffer(); rows = 0; break;
+                    printf("некорректно\n");
+                    clear_input_buffer();
+                    rows = 0;
+                    break;
                 }
                 clear_input_buffer();
                 
@@ -56,7 +65,10 @@ int main(void) {
             }
 
             case 'b': {
-                if (rows == 0 || cols == 0) { printf("сначала задайте размеры\n"); break; }
+                if (rows == 0 || cols == 0) {
+                    printf("сначала задайте размеры\n");
+                    break;
+                }
                 printf("введите %zu целых чисел (построчно):\n", total_size);
                 for (size_t i = 0; i < total_size; i++) {
                     if (scanf("%d", arr + i) != 1) {
@@ -71,7 +83,10 @@ int main(void) {
             }
 
             case 'c': {
-                if (rows == 0 || cols == 0) { printf("матрица не создана\n"); break; }
+                if (rows == 0 || cols == 0) {
+                    printf("матрица не создана\n");
+                    break;
+                }
                 printf("\nматрица %zu x %zu:\n", rows, cols);
                 for (size_t i = 0; i < rows; i++) {
                     for (size_t j = 0; j < cols; j++) {
@@ -84,8 +99,11 @@ int main(void) {
             }
 
             case 'd': {
-                if (rows == 0 || cols == 0) { printf("матрица пуста\n"); break; }
-                
+                if (rows == 0 || cols == 0) {
+                    printf("матрица пуста\n");
+                    break;
+                }
+
                 size_t min_row, min_col;
                 if (find_min_element_indices(arr, rows, cols, &min_row, &min_col)) {
                     printf("минимальный элемент: %d\n", *(arr + min_row * cols + min_col));
@@ -95,10 +113,16 @@ int main(void) {
             }
 
             case 'e': {
-                if (rows == 0 || cols == 0) { printf("матрица пуста\n"); break; }
+                if (rows == 0 || cols == 0) {
+                    printf("матрица пуста\n");
+                    break;
+                }
                 int k;
                 printf("введите k: ");
-                if (scanf("%d", &k) != 1) { clear_input_buffer(); break; }
+                if (scanf("%d", &k) != 1) {
+                    clear_input_buffer();
+                    break;
+                }
                 clear_input_buffer();
 
                 long long sum = sum_elements_above_k(arr, rows, cols, k);
@@ -107,7 +131,10 @@ int main(void) {
             }
 
             case 'f': {
-                if (rows == 0 || cols == 0) { printf("матрица пуста\n"); break; }
+                if (rows == 0 || cols == 0) {
+                    printf("матрица пуста\n");
+                    break;
+                }
 
                 size_t last_row, last_col;
                 if (find_last_positive_indices(arr, rows, cols, &last_row, &last_col)) {
