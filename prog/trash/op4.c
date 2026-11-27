@@ -3,7 +3,7 @@
 int main() {
     printf("калькулятор без кейсов:\n");
 
-    float num1, num2;
+    int num1, num2;
     printf("введите первое число: ");
     scanf("%f", &num1);
     printf("введите второе число: ");
