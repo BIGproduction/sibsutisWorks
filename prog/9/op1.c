@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "matrixfunc.h"
 
-#define MAX_SIZE 1000
+#define MAX_SIZE 10000
 
 void clear_input_buffer(void) {
     int c;
