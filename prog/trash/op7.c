@@ -1,13 +1,19 @@
 #include <stdio.h>
 
 int max(int num1, int num2) {
-    if (num1 > num2);
-    return num1;
+    if (num1 > num2) {
+        return num1;
+    } else {
+        return num2;
+    }
+
 }
 int min(int num1, int num2) {
-    if (num1 < num2);
-    return num2;
-}
+    if (num1 < num2) {
+        return num2;
+    } else {
+        return num1;
+    }
 
 int main() {
     int num1, num2;
@@ -19,4 +25,6 @@ int main() {
 
     printf("сначала идет max: %d\n", max(num1, num2));
     printf("потом идет min: %d\n", min(num1, num2));
+
+    return 0;
 }
