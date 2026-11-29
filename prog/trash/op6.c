@@ -9,8 +9,8 @@ int main() {
     int I = 1;
     while (I <= N) {
         printf("%d ", I);
-        I++;
         sum += I;
+        I++;
     }
     printf("%d", sum);
 
