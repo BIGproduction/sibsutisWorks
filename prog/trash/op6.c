@@ -6,7 +6,7 @@ int main() {
     scanf("%d", &N);
 
     int I = 1;
-    while (I < N) {
+    while (I <= N) {
         printf("%d ", I);
         I++;
     }
