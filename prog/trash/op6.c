@@ -12,4 +12,7 @@ int main() {
         I++;
         sum + I;
     }
+    printf("%d", sum);
+
+    return 0;
 }
