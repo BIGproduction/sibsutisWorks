@@ -14,7 +14,7 @@ int min(int num1, int num2) {
     } else {
         return num1;
     }
-
+}
 int main() {
     int num1, num2;
 
