@@ -18,7 +18,7 @@ int main() {
     scanf("%d", &num2);
 
     printf("сначала идет max: %d\n", max(num1, num2));
-    printf("потом идет min: %d\n", min(num1, num2));
+    printf("потом идет min: %d\n", max(num1, num2));
 
     return 0;
 }
