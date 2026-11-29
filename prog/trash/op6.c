@@ -5,9 +5,11 @@ int main() {
     printf("введите число N (1 до N): ");
     scanf("%d", &N);
 
+    int sum;
     int I = 1;
     while (I <= N) {
         printf("%d ", I);
         I++;
+        sum + I;
     }
 }
