@@ -10,7 +10,7 @@ int main() {
     while (I <= N) {
         printf("%d ", I);
         I++;
-        sum + I;
+        sum += I;
     }
     printf("%d", sum);
 
