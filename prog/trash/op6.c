@@ -3,7 +3,7 @@
 int main() {
     int N;
     printf("введите число N (1 до N): ");
-    scanf("%d", N);
+    scanf("%d", &N);
 
     int I = 1;
     while (I < N) {
