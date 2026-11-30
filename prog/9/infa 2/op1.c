@@ -1,120 +1,120 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-// Глобальный массив для вызова промахов кэша L1 (256 КБ, как требуется)
-// 256 * 1024 байт. Тип char занимает 1 байт.
-char data[256 * 1024];
+#define L1D_KB    48
+#define L1D_BYTES (L1D_KB * 1024)
+#define DATA_BYTES (256 * 1024)
 
-// Вспомогательная функция для вывода числа (так как printf запрещен)
-// Использует putchar для вывода цифр
-void print_number(int num) {
-    char buffer[32];
-    int i = 0;
+char memory[65536] = {};
+char data[DATA_BYTES] = {};
+char CPU[50];
+
+void print_str(const char *);
+void clear(void);
+long long get_value(void);
+void print_int(long long);
+long long num_sum(long long);
+void encode(long long);
+
+int main(void) {
+    setbuf(stdin, NULL);
+
+    print_str("insert cpu name: ");
+    if (scanf("%49s", CPU) != 1) return -1;
+    clear();
+
+    print_str("insert number to encode: ");
+    long long sum = num_sum(get_value());
     
-    if (num == 0) {
-        putchar('0');
-        return;
-    }
-    
-    while (num > 0) {
-        buffer[i++] = (num % 10) + '0';
-        num /= 10;
-    }
-    
-    while (i > 0) {
-        putchar(buffer[--i]);
-    }
+    print_str("sum: ");
+    print_int(sum);
     putchar('\n');
+    
+    print_str("encoded sum: ");
+    encode(sum);
+    return 0;
 }
 
-int main() {
-    // 1. Уровень "Хорошо": Включение буферизации ввода
-    // setbuf(stdin, NULL) отключает буферизацию (программа читает побайтово).
-    // Если закомментировать - программа будет ждать <Enter>.
-    // Для демонстрации работы с пайпом (./main < model) буферизация обычно не мешает, 
-    // но по заданию мы должны вызвать setbuf.
-    setbuf(stdin, NULL); 
-    
-    // --- ЧТЕНИЕ МОДЕЛИ ПРОЦЕССОРА (Уровень "Отлично") ---
-    // Программа получает на вход строку, например "i7-9700K".
-    // Нам нужна первая буква для ключа шифрования.
-    
-    char cpu_model[256];
-    int char_idx = 0;
+void print_str(const char *s) {
+    while (*s != '\0') {
+        putchar(*s);
+        s++;
+    }
+}
+
+long long get_value() {
+    int ch;
+    int sign = 1;
+    long long value = 0;
+    ch = getchar();
+
+    if (ch == '-') {
+        sign = -1;
+        ch = getchar();
+    }
+
+    while (ch != EOF && ch != '\n') {
+        if (ch >= '0' && ch <= '9') {
+            value = value * 10 + ch - '0';
+        }
+        ch = getchar();
+    }
+    return sign * value;
+}
+
+void clear() {
     int c;
-    
-    // Читаем строку посимвольно до перевода строки или конца файла
-    while ((c = getchar()) != '\n' && c != EOF) {
-        if (char_idx < 255) {
-            cpu_model[char_idx++] = (char)c;
+    while ((c=getchar()) != '\n' && c != EOF);
+}
+
+void print_int(long long num) {
+    if (num < 0) {
+        putchar('-');
+        if (num / 10 != 0) {
+            print_int(-(num / 10));
         }
-    }
-    cpu_model[char_idx] = '\0'; // Завершаем строку
-    
-    // Определяем ключ шифрования (ASCII код первой буквы)
-    int key = 0;
-    if (char_idx > 0) {
-        key = (int)cpu_model[0];
-    } else {
-        key = 0; // Если модель не передана, ключ 0
+        putchar(-(num % 10) + '0');
+        return;
     }
 
-    // --- ЧТЕНИЕ ЧИСЛА N (Уровень "Удовлетворительно") ---
-    // Читаем число N (до 100 000) с помощью getchar.
-    // Ввод: "123\n"
-    
-    int N = 0;
-    // Пропускаем возможные пробелы/переводы строк перед числом
-    while ((c = getchar()) != EOF && (c < '0' || c > '9')); 
-    
-    // Считываем цифры числа
-    if (c >= '0' && c <= '9') {
-        do {
-            N = N * 10 + (c - '0');
-        } while ((c = getchar()) >= '0' && c <= '9');
+    if (num / 10 != 0) {
+        print_int(num / 10);
+    }
+    putchar((num % 10) + '0');
+}
+
+long long num_sum(long long number) {
+    long long sum = 0;
+    for (int i = 1; i <= number; i++) {
+        sum += i;
+        memory[i % 65536] = i % 256;
+        data[i % DATA_BYTES] = (sum + i) % 256;
+    }
+    return sum;
+}
+
+void encode(long long num) {
+    if (num < 0) {
+        putchar('-');
+        num = -num;
     }
 
-    // --- ВЫЧИСЛЕНИЯ (Уровень "Удовлетворительно" + "Хорошо") ---
-    
-    unsigned long long sum = 0; // Используем 64-бит для суммы, чтобы избежать переполнения
-    const int L1_CACHE_SIZE = 256 * 1024; // 256 КБ (превышает типичный L1)
-    
-    for (int i = 1; i <= N; i++) {
-        sum += i; // Сложение чисел
-        
-        // Запись в массив с шагом (циклически), чтобы вызвать промахи кэша.
-        // Используем индекс i % 256*1024, как в задании.
-        int idx = i % L1_CACHE_SIZE;
-        data[idx] = (sum + i) % 256;
-    }
-
-    // --- ВЫВОД РЕЗУЛЬТАТА (Уровень "Удовлетворительно" + "Отлично") ---
-    
-    // 1. Выводим зашифрованную сумму.
-    // Логика шифрования: (цифра + ASCII первой буквы модели) % 10.
-    
-    char sum_str[64];
+    char digits[20];
     int len = 0;
-    
-    // Преобразуем сумму в строку
-    unsigned long long temp = sum;
-    if (temp == 0) {
-        sum_str[len++] = '0';
-    } else {
-        while (temp > 0) {
-            sum_str[len++] = (temp % 10) + '0';
-            temp /= 10;
-        }
+    if (num == 0) {
+        digits[len++] = 0;
     }
-    
-    // Выводим цифры в правильном порядке (реверс) с шифрованием
-    for (int i = len - 1; i >= 0; i--) {
-        int digit = sum_str[i] - '0';
-        int encrypted_digit = (digit + key) % 10;
-        putchar(encrypted_digit + '0');
+    while (num > 0) {
+        digits[len++] = num % 10;
+        num /= 10;
     }
-    putchar('\n');
 
-    return 0;
+    int shift = (unsigned char)CPU[0];
+
+    for (int k = 0; k < len; ++k) {
+        int digit = digits[len - 1 - k];
+        putchar((digit + shift) % 10 + '0');
+    }
+
+    putchar('\n');
 }
