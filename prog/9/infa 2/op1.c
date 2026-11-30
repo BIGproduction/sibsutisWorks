@@ -27,7 +27,7 @@ int main(void) {
     for_str("введите число для кодировки: ");
     long long sum = num_sum(get_value());
     
-    for_str("sum: ");
+    for_str("сумма: ");
     for_int(sum);
     putchar('\n');
     
