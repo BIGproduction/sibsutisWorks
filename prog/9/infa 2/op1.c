@@ -31,7 +31,7 @@ int main(void) {
     for_int(sum);
     putchar('\n');
     
-    for_str("сумма кодировки: ");
+    for_str("шифр: ");
     encode(sum);
     return 0;
 }
