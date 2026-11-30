@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 
-#define L1D_KB    48
+#define MEMORY_SIZE 65536
+#define L1D_KB 32
 #define L1D_BYTES (L1D_KB * 1024)
 #define DATA_BYTES (256 * 1024)
 
@@ -9,33 +10,33 @@ char memory[65536] = {};
 char data[DATA_BYTES] = {};
 char CPU[50];
 
-void print_str(const char *);
+void for_str(const char *);
+void for_int(long long);
 void clear(void);
 long long get_value(void);
-void print_int(long long);
 long long num_sum(long long);
 void encode(long long);
 
 int main(void) {
     setbuf(stdin, NULL);
 
-    print_str("insert cpu name: ");
+    for_str("название процессора: ");
     if (scanf("%49s", CPU) != 1) return -1;
     clear();
 
-    print_str("insert number to encode: ");
+    for_str("введите число для кодировки: ");
     long long sum = num_sum(get_value());
     
-    print_str("sum: ");
-    print_int(sum);
+    for_str("sum: ");
+    for_int(sum);
     putchar('\n');
     
-    print_str("encoded sum: ");
+    for_str("сумма кодировки: ");
     encode(sum);
     return 0;
 }
 
-void print_str(const char *s) {
+void for_str(const char *s) {
     while (*s != '\0') {
         putchar(*s);
         s++;
@@ -67,25 +68,25 @@ void clear() {
     while ((c=getchar()) != '\n' && c != EOF);
 }
 
-void print_int(long long num) {
+void for_int(long long num) {
     if (num < 0) {
         putchar('-');
         if (num / 10 != 0) {
-            print_int(-(num / 10));
+            for_int(-(num / 10));
         }
         putchar(-(num % 10) + '0');
         return;
     }
 
     if (num / 10 != 0) {
-        print_int(num / 10);
+        for_int(num / 10);
     }
     putchar((num % 10) + '0');
 }
 
-long long num_sum(long long number) {
+long long num_sum(long long num2) {
     long long sum = 0;
-    for (int i = 1; i <= number; i++) {
+    for (int i = 1; i <= num2; i++) {
         sum += i;
         memory[i % 65536] = i % 256;
         data[i % DATA_BYTES] = (sum + i) % 256;
