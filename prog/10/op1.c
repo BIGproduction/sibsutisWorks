@@ -2,6 +2,8 @@
 #include "stringfunc.h"
 
 int main(void) {
-    printf("длинна строки 'привет': %d\n", my_strlen("привет"));
+    char buf[100];
+    my_strcpy(buf, "привет");
+    printf("скопировано: %s, длинна: %d\n", buf, my_strlen(buf));
     return 0;
 }
