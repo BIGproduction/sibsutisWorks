@@ -114,6 +114,26 @@ void task_count_between_commas(FILE *in, FILE *out) {
 }
 // блок 4.1
 void task_reverse_words(FILE *in, FILE *out) {
-    (void)in;
-    (void)out;
+    int c;
+    char word[1024];
+    int len = 0;
+
+    while ((c = fgetc(in)) != EOF) {
+        unsigned char uc = (unsigned char)c;
+        if (my_is_alpha(uc) || my_is_digit(uc)) {
+            if (len < 1023) {
+                word[len++] = (char)c;
+            }
+        } else {
+            for (int i = len - 1; i >= 0; i--) {
+                fputc(word[i], out);
+            }
+            len = 0;
+            fputc(c, out);
+        }
+    }
+    /* остаток последнего слова */
+    for (int i = len - 1; i >= 0; i--) {
+        fputc(word[i], out);
+    }
 }
