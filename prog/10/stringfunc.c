@@ -70,9 +70,10 @@ void task_remove_first_letter(FILE *in, FILE *out) {
         } else {
             if (is_word_start) {
                 if (my_is_alpha(uc)) {
-                    /* первая буква слова — пропускаем её */
+                    if (uc >= 0xC0) {
+                        fgetc(in);
+                    }
                 } else {
-                    /* первая цифра — слово начинается не с буквы, оставляем */
                     fputc(c, out);
                 }
                 is_word_start = 0;
@@ -138,7 +139,6 @@ void task_count_between_commas(FILE *in, FILE *out) {
 // блок 4.1
 void task_reverse_words(FILE *in, FILE *out) {
     int c;
-    /* Буфер для слов. Храним до 1024 символов, каждый до 5 байт (макс для UTF-8) */
     char word[1024][5]; 
     int len = 0;
 
@@ -149,16 +149,14 @@ void task_reverse_words(FILE *in, FILE *out) {
             int bytes_count = 1;
             word[len][0] = (char)c;
 
-            /* Определяем длину символа UTF-8 по первому байту */
-            if (uc >= 0xF0) {       /* 4 байта */
+            if (uc >= 0xF0) {
                 bytes_count = 4;
-            } else if (uc >= 0xE0) { /* 3 байта */
+            } else if (uc >= 0xE0) {
                 bytes_count = 3;
-            } else if (uc >= 0xC0) { /* 2 байта */
+            } else if (uc >= 0xC0) {
                 bytes_count = 2;
             }
 
-            /* Считываем остальные байты символа */
             for (int i = 1; i < bytes_count; i++) {
                 int next_c = fgetc(in);
                 if (next_c != EOF) {
@@ -173,16 +171,14 @@ void task_reverse_words(FILE *in, FILE *out) {
                 len++;
             }
         } else {
-            /* Конец слова (разделитель) - выводим слово в обратном порядке */
             for (int i = len - 1; i >= 0; i--) {
                 fputs(word[i], out);
             }
             len = 0;
-            fputc(c, out); /* Выводим сам разделитель */
+            fputc(c, out);
         }
     }
     
-    /* Выводим остаток последнего слова */
     for (int i = len - 1; i >= 0; i--) {
         fputs(word[i], out);
     }
