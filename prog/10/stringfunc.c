@@ -30,10 +30,32 @@ int my_is_digit(unsigned char c) {
     return(c >= '0' && c <= '9');
 }
 
-void task_text_frequncy(FILE *in, FILE *out) {
-    (void)in;
-    (void)out;
+void task_text_frequency(FILE *in, FILE *out) {
+    int counts[256] = {0}
+    int c;
+
+    while ((c = fgetc(in)) != EOF) {
+        if (c >= 0 && c <= 256) {
+            counts[c]++;
+        }
+    }
+
+    fprintf(out, "text\n");
+    for (int i = 0; i < 256; i++) {
+        if (counts[i] > 0) {
+            if (i == '\n') {
+                fprintf(out, "\\n\t%d\n", counts[i]);
+            } else if (i == '\t') {
+                fprintf(out, "\\t\t%d\n", counts[i]);
+            } else if (i == '\r') {
+                fprintf(out, "\\r\t%d\n", counts[i]);
+            } else {
+                fprintf(out, "%c\t%d\n", i, counts[i]);
+            }
+        }
+    }
 }
+
 void task_remove_first_letter(FILE *in, FILE *out) {
     (void)in;
     (void)out;
