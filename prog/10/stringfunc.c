@@ -39,7 +39,6 @@ void task_text_frequency(FILE *in, FILE *out) {
             counts[c]++;
         }
     }
-
     fprintf(out, "1\n");
     
     for (int i = 0; i < 128; i++) {
