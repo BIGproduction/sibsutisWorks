@@ -29,7 +29,7 @@ int my_is_digit(unsigned char c) {
     return(c >= '0' && c <= '9');
 }
 
-//блок 1
+// блок 1 - подсчет частоты символов
 void task_text_frequency(FILE *in, FILE *out) {
     int counts[256] = {0};
     int c;
@@ -55,7 +55,7 @@ void task_text_frequency(FILE *in, FILE *out) {
         }
     }
 }
-// блок 2.4
+// блок 2.4 - удаление первой буквы слова
 void task_remove_first_letter(FILE *in, FILE *out) {
     int c;
     int is_word_start = 1;
@@ -83,7 +83,7 @@ void task_remove_first_letter(FILE *in, FILE *out) {
         }
     }
 }
-// блок 3.7
+// блок 3.7 - подсчет слов между первой и последней запятыми
 void task_count_between_commas(FILE *in, FILE *out) {
     int c;
     int first_comma = -1;
@@ -136,7 +136,7 @@ void task_count_between_commas(FILE *in, FILE *out) {
     fprintf(out, "%d\n", word_count);
     free(buffer);
 }
-// блок 4.1
+// блок 4.1 - реверс слов
 void task_reverse_words(FILE *in, FILE *out) {
     int c;
     char word[1024][5]; 
