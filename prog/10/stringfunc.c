@@ -27,7 +27,7 @@ int my_is_alpha(unsigned char c) {
 }
 
 int my_is_digit(unsigned char c) {
-    retrun(c >= '0' && c <= '9');
+    return(c >= '0' && c <= '9');
 }
 
 void task_text_frequncy(FILE *in, FILE *out) {
