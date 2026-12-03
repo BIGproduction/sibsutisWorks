@@ -139,7 +139,7 @@ void task_count_between_commas(FILE *in, FILE *out) {
 void task_reverse_words(FILE *in, FILE *out) {
     int c;
     /* Буфер для слов. Каждое слово храним как массив строк (пар байт) */
-    char word[1024][3]; 
+    char word[1024][5]; 
     int len = 0;
 
     while ((c = fgetc(in)) != EOF) {
