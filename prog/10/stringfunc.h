@@ -4,8 +4,11 @@
 #include <stdio.h>
 
 /* Коды ошибок */
-#define ERR_OK   0
-#define ERR_ARGS 1
+#define ERR_OK      0
+#define ERR_READ    1
+#define ERR_ARGS    2
+#define ERR_PARAM   3
+#define ERR_ROUTE   4
 
 // доп функции
 int my_strlen(const char *str);

@@ -20,7 +20,7 @@ int main(int argc, char *argv[]) {
         task_reverse_words(stdin, stdout);
     } else {
         fprintf(stderr, "неизвестный маршрут: %s\n", route);
-        return ERR_ARGS;
+        return ERR_ROUTE;
     }
     return ERR_OK;
 }
