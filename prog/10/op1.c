@@ -4,7 +4,7 @@
 
 int main(int argc, char *argv[]) {
     if (argc < 2) {
-        fprintf(stderr, "используйте: ./main <маршрут> [параметр] < input > output\n");
+        fprintf(stderr, "используйте: ./main "блок" < input > output\n");
         return ERR_ARGS;
     }
 
