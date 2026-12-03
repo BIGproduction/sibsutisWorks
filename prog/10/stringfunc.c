@@ -138,25 +138,45 @@ void task_count_between_commas(FILE *in, FILE *out) {
 // блок 4.1
 void task_reverse_words(FILE *in, FILE *out) {
     int c;
-    char word[1024];
+    /* Буфер для слов. Каждое слово храним как массив строк (пар байт) */
+    char word[1024][3]; 
     int len = 0;
 
     while ((c = fgetc(in)) != EOF) {
         unsigned char uc = (unsigned char)c;
+        
         if (my_is_alpha(uc) || my_is_digit(uc)) {
-            if (len < 1023) {
-                word[len++] = (char)c;
+            if (uc >= 0x80) { 
+                /* Это скорее всего кириллица (2 байта). Читаем второй байт. */
+                int c2 = fgetc(in);
+                if (c2 != EOF) {
+                    if (len < 1023) {
+                        word[len][0] = (char)c;
+                        word[len][1] = (char)c2;
+                        word[len][2] = '\0';
+                        len++;
+                    }
+                }
+            } else {
+                /* Это ASCII (латиница, цифры) - 1 байт */
+                if (len < 1023) {
+                    word[len][0] = (char)c;
+                    word[len][1] = '\0';
+                    len++;
+                }
             }
         } else {
+            /* Конец слова (разделитель) - выводим слово в обратном порядке */
             for (int i = len - 1; i >= 0; i--) {
-                fputc(word[i], out);
+                fputs(word[i], out);
             }
             len = 0;
-            fputc(c, out);
+            fputc(c, out); /* Выводим сам разделитель */
         }
     }
-    /* остаток последнего слова */
+    
+    /* Выводим остаток последнего слова, если файл не закончился разделителем */
     for (int i = len - 1; i >= 0; i--) {
-        fputc(word[i], out);
+        fputs(word[i], out);
     }
 }
