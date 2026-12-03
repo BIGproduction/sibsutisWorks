@@ -138,7 +138,7 @@ void task_count_between_commas(FILE *in, FILE *out) {
 // блок 4.1
 void task_reverse_words(FILE *in, FILE *out) {
     int c;
-    /* Буфер для слов. Каждое слово храним как массив строк (пар байт) */
+    /* Буфер для слов. Храним до 1024 символов, каждый до 5 байт (макс для UTF-8) */
     char word[1024][5]; 
     int len = 0;
 
@@ -146,24 +146,31 @@ void task_reverse_words(FILE *in, FILE *out) {
         unsigned char uc = (unsigned char)c;
         
         if (my_is_alpha(uc) || my_is_digit(uc)) {
-            if (uc >= 0x80) { 
-                /* Это скорее всего кириллица (2 байта). Читаем второй байт. */
-                int c2 = fgetc(in);
-                if (c2 != EOF) {
-                    if (len < 1023) {
-                        word[len][0] = (char)c;
-                        word[len][1] = (char)c2;
-                        word[len][2] = '\0';
-                        len++;
-                    }
+            int bytes_count = 1;
+            word[len][0] = (char)c;
+
+            /* Определяем длину символа UTF-8 по первому байту */
+            if (uc >= 0xF0) {       /* 4 байта */
+                bytes_count = 4;
+            } else if (uc >= 0xE0) { /* 3 байта */
+                bytes_count = 3;
+            } else if (uc >= 0xC0) { /* 2 байта */
+                bytes_count = 2;
+            }
+
+            /* Считываем остальные байты символа */
+            for (int i = 1; i < bytes_count; i++) {
+                int next_c = fgetc(in);
+                if (next_c != EOF) {
+                    word[len][i] = (char)next_c;
+                } else {
+                    break;
                 }
-            } else {
-                /* Это ASCII (латиница, цифры) - 1 байт */
-                if (len < 1023) {
-                    word[len][0] = (char)c;
-                    word[len][1] = '\0';
-                    len++;
-                }
+            }
+            word[len][bytes_count] = '\0';
+            
+            if (len < 1023) {
+                len++;
             }
         } else {
             /* Конец слова (разделитель) - выводим слово в обратном порядке */
@@ -175,7 +182,7 @@ void task_reverse_words(FILE *in, FILE *out) {
         }
     }
     
-    /* Выводим остаток последнего слова, если файл не закончился разделителем */
+    /* Выводим остаток последнего слова */
     for (int i = len - 1; i >= 0; i--) {
         fputs(word[i], out);
     }
