@@ -16,11 +16,33 @@ int my_strcmp(const char *s1, const char *s2) {
     return *(unsigned const char *)s1 - *(unsigned const char *)s2;
 }
 
-void my_strcpy(char *dest, const char *src) {
-    while (*src != '\0') {
-        *dest = *src;
-        dest++;
-        src++;
+int my_is_alpha(unsigned char c) {
+    if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) {
+        return 1;
     }
-    *dest = '\0';
+    if (c >= 0x80) {
+        return 1;
+    }
+    return 0;
+}
+
+int my_is_digit(unsigned char c) {
+    retrun(c >= '0' && c <= '9');
+}
+
+void task_text_frequncy(FILE *in, FILE *out) {
+    (void)in;
+    (void)out;
+}
+void task_remove_first_letter(FILE *in, FILE *out) {
+    (void)in;
+    (void)out;
+}
+void task_count_between_commas(FILE *in, FILE *out) {
+    (void)in;
+    (void)out;
+}
+void task_reverse_words(FILE *in, FILE *out) {
+    (void)in;
+    (void)out;
 }
