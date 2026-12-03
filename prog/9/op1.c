@@ -2,7 +2,9 @@
 #include <stdlib.h>
 #include "matrixfunc.h"
 
-#define MAX_SIZE 10000
+#define MAX_ROWS    100
+#define MAX_COLUMNS 100
+#define MAX_SIZE    (MAX_ROWS * MAX_COLUMNS)
 
 void clear_input_buffer(void) {
     int c;
@@ -38,28 +40,33 @@ int main(void) {
         switch (cmd) {
 
             case 'a': {
-                printf("введите количество строк: ");
-                if (scanf("%zu", &rows) != 1 || rows == 0 || rows > 100) {
+                size_t new_rows = 0, new_cols = 0;
+
+                printf("введите количество строк (1..%d): ", MAX_ROWS);
+                if (scanf("%zu", &new_rows) != 1 || new_rows == 0 || new_rows > MAX_ROWS) {
                     printf("некорректно\n");
                     clear_input_buffer();
                     rows = 0;
+                    cols = 0;
+                    total_size = 0;
                     break;
                 }
-                printf("введите количество столбцов: ");
-                if (scanf("%zu", &cols) != 1 || cols == 0 || cols > 100) {
+
+                printf("введите количество столбцов (1..%d): ", MAX_COLUMNS);
+                if (scanf("%zu", &new_cols) != 1 || new_cols == 0 || new_cols > MAX_COLUMNS) {
                     printf("некорректно\n");
                     clear_input_buffer();
                     rows = 0;
+                    cols = 0;
+                    total_size = 0;
                     break;
                 }
                 clear_input_buffer();
-                
+
+                rows = new_rows;
+                cols = new_cols;
                 total_size = rows * cols;
-                if (total_size > MAX_SIZE) {
-                    printf("слишком большая матрица (макс %d)\n", MAX_SIZE);
-                    rows = 0; cols = 0;
-                    break;
-                }
+
                 printf("матрица %zu x %zu задана.\n", rows, cols);
                 break;
             }
@@ -69,16 +76,29 @@ int main(void) {
                     printf("сначала задайте размеры\n");
                     break;
                 }
+
+                int temp[MAX_SIZE];
+                size_t read_count = 0;
+                int input_ok = 1;
+
                 printf("введите %zu целых чисел (построчно):\n", total_size);
                 for (size_t i = 0; i < total_size; i++) {
-                    if (scanf("%d", arr + i) != 1) {
-                        printf("ошибка ввода\n");
+                    if (scanf("%d", &temp[i]) != 1) {
+                        printf("ошибка ввода: введено %zu из %zu чисел. матрица не изменена.\n",
+                               read_count, total_size);
+                        input_ok = 0;
                         clear_input_buffer();
                         break;
                     }
+                    read_count++;
                 }
-                clear_input_buffer();
-                printf("готово\n");
+
+                if (input_ok) {
+                    for (size_t i = 0; i < total_size; i++) {
+                        arr[i] = temp[i];
+                    }
+                    printf("готово\n");
+                }
                 break;
             }
 
