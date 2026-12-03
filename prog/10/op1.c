@@ -10,7 +10,7 @@ int main(int argc, char *argv[]) {
 
     const char *route = argv[1];
 
-    if (my_strcmp(route, "text") == 0) {
+    if (my_strcmp(route, "1") == 0) {
         task_text_frequency(stdin, stdout);
     } else if (my_strcmp(route, "2/4") == 0) {
         task_remove_first_letter(stdin, stdout);

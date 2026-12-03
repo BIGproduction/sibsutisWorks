@@ -40,7 +40,7 @@ void task_text_frequency(FILE *in, FILE *out) {
         }
     }
 
-    fprintf(out, "text\n");
+    fprintf(out, "1\n");
     for (int i = 0; i < 256; i++) {
         if (counts[i] > 0) {
             if (i == '\n') {
