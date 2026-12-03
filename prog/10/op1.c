@@ -1,9 +1,10 @@
+/* ENCODING: UTF-8 */
 #include <stdio.h>
 #include "stringfunc.h"
 
 int main(int args, char *argv[]) {
     if (args < 2) {
-        fprintf(stderr, "введите: \n")
+        fprintf(stderr, "введите: \n");
         return ERR_ARGS;
     }
 
