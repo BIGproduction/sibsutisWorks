@@ -55,6 +55,33 @@ void task_text_frequency(FILE *in, FILE *out) {
     }
 }
 // блок 2.4
+void task_remove_first_letter(FILE *in, FILE *out) {
+    int c;
+    int is_word_start = 1;
+
+    while ((c = fgetc(in)) != EOF) {
+        unsigned char uc = (unsigned char)c;
+        int is_word_char = my_is_alpha(uc) || my_is_digit(uc);
+
+        if (!is_word_char) {
+            fputc(c, out);
+            is_word_start = 1;
+        } else {
+            if (is_word_start) {
+                if (my_is_alpha(uc)) {
+                    /* первая буква слова — пропускаем её */
+                } else {
+                    /* первая цифра — слово начинается не с буквы, оставляем */
+                    fputc(c, out);
+                }
+                is_word_start = 0;
+            } else {
+                fputc(c, out);
+            }
+        }
+    }
+}
+// блок 3.7
 void task_count_between_commas(FILE *in, FILE *out) {
     int c;
     int first_comma = -1;
@@ -106,11 +133,6 @@ void task_count_between_commas(FILE *in, FILE *out) {
 
     fprintf(out, "%d\n", word_count);
     free(buffer);
-}
-// блок 3.7
-void task_count_between_commas(FILE *in, FILE *out) {
-    (void)in;
-    (void)out;
 }
 // блок 4.1
 void task_reverse_words(FILE *in, FILE *out) {
