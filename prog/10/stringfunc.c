@@ -17,6 +17,7 @@ int my_strcmp(const char *s1, const char *s2) {
     return *(unsigned const char *)s1 - *(unsigned const char *)s2;
 }
 int my_is_alpha(unsigned char c) {
+    /* В KOI8-R буквы занимают байты от 0xC0 до 0xFF (заглавные и строчные) */
     if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) return 1;
     if (c >= 0xC0) return 1; 
     return 0;
@@ -24,7 +25,6 @@ int my_is_alpha(unsigned char c) {
 int my_is_digit(unsigned char c) {
     return(c >= '0' && c <= '9');
 }
-
 void print_int(int num, FILE *out) {
     if (num == 0) {
         putc('0', out);
@@ -64,10 +64,6 @@ void task_text_frequency(FILE *in, FILE *out) {
                 putc('\n', out);
             } else if (i == '\t') {
                 fputs("\\t\t", out);
-                print_int(counts[i], out);
-                putc('\n', out);
-            } else if (i == '\r') {
-                fputs("\\r\t", out);
                 print_int(counts[i], out);
                 putc('\n', out);
             } else {
