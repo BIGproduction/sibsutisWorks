@@ -50,7 +50,7 @@ void task_text_frequency(FILE *in, FILE *out) {
         }
     }
 
-    fprintf(out, "text\n");
+    fprintf(out, "1\n");
 
     for (int i = 1; i < 128; i++) {
         if (counts_ascii[i] > 0) {
