@@ -11,7 +11,10 @@
 #define ERR_ROUTE   4
 
 // доп функции
+int my_strlen(const char *str);
 int my_strcmp(const char *s1, const char *s2);
+int my_is_alpha(unsigned char c);
+int my_is_digit(unsigned char c);
 
 /* Задачи */
 void task_text_frequency(FILE *in, FILE *out);
