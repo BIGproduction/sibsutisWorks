@@ -56,7 +56,6 @@ void task_text_frequency(FILE *in, FILE *out) {
         if (counts_ascii[i] > 0) {
             if (i == '\n') fprintf(out, "\\n\t%d\n", counts_ascii[i]);
             else if (i == '\t') fprintf(out, "\\t\t%d\n", counts_ascii[i]);
-            else if (i == '\r') fprintf(out, "\\r\t%d\n", counts_ascii[i]);
             else fprintf(out, "%c\t%d\n", i, counts_ascii[i]);
         }
     }
@@ -73,6 +72,7 @@ void task_text_frequency(FILE *in, FILE *out) {
         }
     }
 }
+
 // блок 2.4 - удаление первой буквы слова
 void task_remove_first_letter(FILE *in, FILE *out) {
     int c;
@@ -88,8 +88,13 @@ void task_remove_first_letter(FILE *in, FILE *out) {
         } else {
             if (is_word_start) {
                 if (my_is_alpha(uc)) {
-                    if (uc >= 0xC0) {
-                        fgetc(in);
+                    int bytes_count = 1;
+                    if (uc >= 0xF0) bytes_count = 4;
+                    else if (uc >= 0xE0) bytes_count = 3;
+                    else if (uc >= 0xC0) bytes_count = 2;
+
+                    for (int i = 1; i < bytes_count; i++) {
+                        if (fgetc(in) == EOF) break;
                     }
                 } else {
                     fputc(c, out);
@@ -101,6 +106,7 @@ void task_remove_first_letter(FILE *in, FILE *out) {
         }
     }
 }
+
 // блок 3.7 - подсчет слов между первой и последней запятыми
 void task_count_between_commas(FILE *in, FILE *out) {
     int c;
@@ -154,6 +160,7 @@ void task_count_between_commas(FILE *in, FILE *out) {
     fprintf(out, "%d\n", word_count);
     free(buffer);
 }
+
 // блок 4.1 - реверс слов
 void task_reverse_words(FILE *in, FILE *out) {
     int c;
