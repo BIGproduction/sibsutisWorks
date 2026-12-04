@@ -17,57 +17,64 @@ int my_strcmp(const char *s1, const char *s2) {
     return *(unsigned const char *)s1 - *(unsigned const char *)s2;
 }
 int my_is_alpha(unsigned char c) {
-    if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) {
-        return 1;
-    }
-    if (c >= 0x80) {
-        return 1;
-    }
+    if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) return 1;
+    if (c >= 0xC0) return 1; 
     return 0;
 }
 int my_is_digit(unsigned char c) {
     return(c >= '0' && c <= '9');
 }
 
+void print_int(int num, FILE *out) {
+    if (num == 0) {
+        putc('0', out);
+        return;
+    }
+    if (num < 0) {
+        putc('-', out);
+        num = -num;
+    }
+    char buf[12];
+    int i = 0;
+    while (num > 0) {
+        buf[i++] = (num % 10) + '0';
+        num /= 10;
+    }
+    while (i > 0) {
+        putc(buf[--i], out);
+    }
+}
+
 // блок 1 - подсчет частоты символов
 void task_text_frequency(FILE *in, FILE *out) {
-    int counts_ascii[128] = {0};
-    int counts_cyr[2][256] = {0};
-
+    int counts[256] = {0};
     int c;
+
     while ((c = fgetc(in)) != EOF) {
-        if (c < 128) {
-            counts_ascii[c]++;
-        } else {
-            int c2 = fgetc(in);
-            if (c2 != EOF) {
-                if (c == 0xD0) {
-                    counts_cyr[0][c2]++;
-                } else if (c == 0xD1) {
-                    counts_cyr[1][c2]++;
-                }
-            }
-        }
+        counts[c]++;
     }
 
-    fprintf(out, "1\n");
+    fputs("text\n", out);
 
-    for (int i = 1; i < 128; i++) {
-        if (counts_ascii[i] > 0) {
-            if (i == '\n') fprintf(out, "\\n\t%d\n", counts_ascii[i]);
-            else if (i == '\t') fprintf(out, "\\t\t%d\n", counts_ascii[i]);
-            else fprintf(out, "%c\t%d\n", i, counts_ascii[i]);
-        }
-    }
-
-    for (int start_byte = 0; start_byte < 2; start_byte++) {
-        for (int i = 0; i < 256; i++) {
-            if (counts_cyr[start_byte][i] > 0) {
-                if (start_byte == 0) {
-                    fprintf(out, "%c%c\t%d\n", 0xD0, i, counts_cyr[0][i]);
-                } else {
-                    fprintf(out, "%c%c\t%d\n", 0xD1, i, counts_cyr[1][i]);
-                }
+    for (int i = 1; i < 256; i++) {
+        if (counts[i] > 0) {
+            if (i == '\n') {
+                fputs("\\n\t", out);
+                print_int(counts[i], out);
+                putc('\n', out);
+            } else if (i == '\t') {
+                fputs("\\t\t", out);
+                print_int(counts[i], out);
+                putc('\n', out);
+            } else if (i == '\r') {
+                fputs("\\r\t", out);
+                print_int(counts[i], out);
+                putc('\n', out);
+            } else {
+                putc(i, out);
+                putc('\t', out);
+                print_int(counts[i], out);
+                putc('\n', out);
             }
         }
     }
@@ -83,25 +90,17 @@ void task_remove_first_letter(FILE *in, FILE *out) {
         int is_word_char = my_is_alpha(uc) || my_is_digit(uc);
 
         if (!is_word_char) {
-            fputc(c, out);
+            putc(c, out);
             is_word_start = 1;
         } else {
             if (is_word_start) {
                 if (my_is_alpha(uc)) {
-                    int bytes_count = 1;
-                    if (uc >= 0xF0) bytes_count = 4;
-                    else if (uc >= 0xE0) bytes_count = 3;
-                    else if (uc >= 0xC0) bytes_count = 2;
-
-                    for (int i = 1; i < bytes_count; i++) {
-                        if (fgetc(in) == EOF) break;
-                    }
                 } else {
-                    fputc(c, out);
+                    putc(c, out);
                 }
                 is_word_start = 0;
             } else {
-                fputc(c, out);
+                putc(c, out);
             }
         }
     }
@@ -157,54 +156,34 @@ void task_count_between_commas(FILE *in, FILE *out) {
         }
     }
 
-    fprintf(out, "%d\n", word_count);
+    print_int(word_count, out);
+    putc('\n', out);
     free(buffer);
 }
 
 // блок 4.1 - реверс слов
 void task_reverse_words(FILE *in, FILE *out) {
     int c;
-    char word[1024][5]; 
+    char word[1024]; 
     int len = 0;
 
     while ((c = fgetc(in)) != EOF) {
         unsigned char uc = (unsigned char)c;
         
         if (my_is_alpha(uc) || my_is_digit(uc)) {
-            int bytes_count = 1;
-            word[len][0] = (char)c;
-
-            if (uc >= 0xF0) {
-                bytes_count = 4;
-            } else if (uc >= 0xE0) {
-                bytes_count = 3;
-            } else if (uc >= 0xC0) {
-                bytes_count = 2;
-            }
-
-            for (int i = 1; i < bytes_count; i++) {
-                int next_c = fgetc(in);
-                if (next_c != EOF) {
-                    word[len][i] = (char)next_c;
-                } else {
-                    break;
-                }
-            }
-            word[len][bytes_count] = '\0';
-            
             if (len < 1023) {
-                len++;
+                word[len++] = (char)c;
             }
         } else {
             for (int i = len - 1; i >= 0; i--) {
-                fputs(word[i], out);
+                putc(word[i], out);
             }
             len = 0;
-            fputc(c, out);
+            putc(c, out);
         }
     }
     
     for (int i = len - 1; i >= 0; i--) {
-        fputs(word[i], out);
+        putc(word[i], out);
     }
 }

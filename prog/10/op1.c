@@ -1,4 +1,4 @@
-/* ENCODING: UTF-8 */
+/* ENCODING: KOI8-R */
 #include <stdio.h>
 #include "stringfunc.h"
 
