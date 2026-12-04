@@ -17,7 +17,6 @@ int my_strcmp(const char *s1, const char *s2) {
     return *(unsigned const char *)s1 - *(unsigned const char *)s2;
 }
 int my_is_alpha(unsigned char c) {
-    /* В KOI8-R буквы занимают байты от 0xC0 до 0xFF (заглавные и строчные) */
     if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) return 1;
     if (c >= 0xC0) return 1; 
     return 0;
