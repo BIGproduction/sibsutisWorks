@@ -1,5 +1,4 @@
 #include "stringfunc.h"
-#include <stdlib.h>
 
 // доп функции
 int my_strlen(const char *str) {
