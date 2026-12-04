@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 // доп функции
-int my_strlen(const char *str) {
+static int my_strlen(const char *str) {
     int len = 0;
     while (str[len] != '\0') {
         len++;
@@ -16,7 +16,7 @@ int my_strcmp(const char *s1, const char *s2) {
     }
     return *(unsigned const char *)s1 - *(unsigned const char *)s2;
 }
-int my_is_alpha(unsigned char c) {
+static int my_is_alpha(unsigned char c) {
     if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) {
         return 1;
     }
@@ -25,7 +25,7 @@ int my_is_alpha(unsigned char c) {
     }
     return 0;
 }
-int my_is_digit(unsigned char c) {
+static int my_is_digit(unsigned char c) {
     return(c >= '0' && c <= '9');
 }
 
