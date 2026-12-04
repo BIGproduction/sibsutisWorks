@@ -4,7 +4,8 @@
 
 int main(int argc, char *argv[]) {
     if (argc < 2) {
-        fprintf(stderr, "используйте: ./main [block] < input > output\n");
+        fputs("используйте: ./main [block] < input > output", stderr);
+        putc('\n', stderr);
         return ERR_ARGS;
     }
 
@@ -19,7 +20,9 @@ int main(int argc, char *argv[]) {
     } else if (my_strcmp(route, "4/1") == 0) {
         task_reverse_words(stdin, stdout);
     } else {
-        fprintf(stderr, "неизвестный маршрут: %s\n", route);
+        fputs("неизвестный маршрут: ", stderr);
+        fputs(route, stderr);
+        putc('\n', stderr);
         return ERR_ROUTE;
     }
     return ERR_OK;
