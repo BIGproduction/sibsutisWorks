@@ -35,13 +35,12 @@ void task_text_frequency(FILE *in, FILE *out) {
     int c;
 
     while ((c = fgetc(in)) != EOF) {
-        if (c >= 0 && c < 256) {
-            counts[c]++;
-        }
+        counts[c]++;
     }
-    fprintf(out, "1\n");
-    
-    for (int i = 0; i < 128; i++) {
+
+    fprintf(out, "text\n");
+
+    for (int i = 1; i < 128; i++) {
         if (counts[i] > 0) {
             if (i == '\n') {
                 fprintf(out, "\\n\t%d\n", counts[i]);
@@ -55,12 +54,9 @@ void task_text_frequency(FILE *in, FILE *out) {
         }
     }
 
-    for (int i = 128; i < 256; i += 2) {
+    for (int i = 128; i < 256; i++) {
         if (counts[i] > 0) {
-            int next_byte = i + 1; 
-            if (next_byte < 256 && counts[next_byte] > 0) {
-                fprintf(out, "%c%c\t%d\n", i, next_byte, counts[i]);
-            } else {
+            if (i >= 0xD0 && i <= 0xD1) {
                 fprintf(out, "%c\t%d\n", i, counts[i]);
             }
         }
