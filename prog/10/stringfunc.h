@@ -1,6 +1,8 @@
 #ifndef STRINGFUNC_H
 #define STRINGFUNC_H
 
+#include <stdio.h>
+
 /* Коды ошибок */
 #define ERR_OK      0
 #define ERR_READ    1
