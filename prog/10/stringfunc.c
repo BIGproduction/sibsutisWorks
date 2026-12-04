@@ -31,32 +31,44 @@ int my_is_digit(unsigned char c) {
 
 // блок 1 - подсчет частоты символов
 void task_text_frequency(FILE *in, FILE *out) {
-    int counts[256] = {0};
-    int c;
+    int counts_ascii[128] = {0};
+    int counts_cyr[2][256] = {0};
 
+    int c;
     while ((c = fgetc(in)) != EOF) {
-        counts[c]++;
+        if (c < 128) {
+            counts_ascii[c]++;
+        } else {
+            int c2 = fgetc(in);
+            if (c2 != EOF) {
+                if (c == 0xD0) {
+                    counts_cyr[0][c2]++;
+                } else if (c == 0xD1) {
+                    counts_cyr[1][c2]++;
+                }
+            }
+        }
     }
 
     fprintf(out, "text\n");
 
     for (int i = 1; i < 128; i++) {
-        if (counts[i] > 0) {
-            if (i == '\n') fprintf(out, "\\n\t%d\n", counts[i]);
-            else if (i == '\t') fprintf(out, "\\t\t%d\n", counts[i]);
-            else if (i == '\r') fprintf(out, "\\r\t%d\n", counts[i]);
-            else fprintf(out, "%c\t%d\n", i, counts[i]);
+        if (counts_ascii[i] > 0) {
+            if (i == '\n') fprintf(out, "\\n\t%d\n", counts_ascii[i]);
+            else if (i == '\t') fprintf(out, "\\t\t%d\n", counts_ascii[i]);
+            else if (i == '\r') fprintf(out, "\\r\t%d\n", counts_ascii[i]);
+            else fprintf(out, "%c\t%d\n", i, counts_ascii[i]);
         }
     }
 
-    for (int i = 128; i < 256; i++) {
-        if (counts[i] > 0) {
-            if (i == 0xD0 || i == 0xD1) {
-                fprintf(out, "0x%02X\t%d\n", i, counts[i]);
-            } else if (i >= 0x80 && i <= 0xBF) {
-                continue; 
-            } else {
-                fprintf(out, "0x%02X\t%d\n", i, counts[i]);
+    for (int start_byte = 0; start_byte < 2; start_byte++) {
+        for (int i = 0; i < 256; i++) {
+            if (counts_cyr[start_byte][i] > 0) {
+                if (start_byte == 0) {
+                    fprintf(out, "%c%c\t%d\n", 0xD0, i, counts_cyr[0][i]);
+                } else {
+                    fprintf(out, "%c%c\t%d\n", 0xD1, i, counts_cyr[1][i]);
+                }
             }
         }
     }
