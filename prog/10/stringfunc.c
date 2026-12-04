@@ -106,56 +106,49 @@ void task_count_between_commas(FILE *in, FILE *out) {
     int c;
     int first_comma = -1;
     int last_comma = -1;
-    int size = 0;
-    int capacity = 1024;
-    char *buffer = (char *)malloc(capacity);
-
-    if (!buffer) {
-        return;
-    }
+    int current_pos = 0;
 
     while ((c = fgetc(in)) != EOF) {
-        if (size >= capacity - 1) {
-            capacity *= 2;
-            char *nb = (char *)realloc(buffer, capacity);
-            if (!nb) {
-                free(buffer);
-                return;
-            }
-            buffer = nb;
-        }
-        buffer[size++] = (char)c;
         if (c == ',') {
             if (first_comma == -1) {
-                first_comma = size - 1;
+                first_comma = current_pos;
             }
-            last_comma = size - 1;
+            last_comma = current_pos;
         }
+        current_pos++;
     }
 
     int word_count = 0;
+
     if (first_comma != -1 && last_comma != -1 && first_comma < last_comma) {
+        rewind(in);
+
         int in_word = 0;
-        int i = first_comma + 1;
-        while (i < last_comma) {
-            unsigned char uc = (unsigned char)buffer[i];
-            if (my_is_alpha(uc) || my_is_digit(uc)) {
-                if (!in_word) {
-                    word_count++;
-                    in_word = 1;
+        current_pos = 0;
+
+        while ((c = fgetc(in)) != EOF) {
+            if (current_pos > first_comma && current_pos < last_comma) {
+                unsigned char uc = (unsigned char)c;
+                if (my_is_alpha(uc) || my_is_digit(uc)) {
+                    if (!in_word) {
+                        word_count++;
+                        in_word = 1;
+                    }
+                } else {
+                    in_word = 0;
                 }
-            } else {
-                in_word = 0;
             }
-            i++;
+
+            if (current_pos >= last_comma) {
+                break;
+            }
+            current_pos++;
         }
     }
 
     print_int(word_count, out);
     putc('\n', out);
-    free(buffer);
 }
-
 // блок 4.1 - реверс слов
 void task_reverse_words(FILE *in, FILE *out) {
     int c;
