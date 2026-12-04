@@ -5,13 +5,10 @@
 
 /* Коды ошибок */
 #define ERR_OK      0
-#define ERR_READ    1
 #define ERR_ARGS    2
-#define ERR_PARAM   3
 #define ERR_ROUTE   4
 
 // доп функции
-int my_strlen(const char *str);
 int my_strcmp(const char *s1, const char *s2);
 int my_is_alpha(unsigned char c);
 int my_is_digit(unsigned char c);
