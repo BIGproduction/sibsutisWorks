@@ -5,9 +5,11 @@ int main() {
     char name[20];
     printf("введите имя: ");
     scanf("%s", name);
-    for (int i = 0; name[i] != '\0'; i++) {
-        printf("%c", name[i]);
-    }
+    char second[20];
+    printf("введите фамилию: ");
+    scanf("%s", second);
+
+    printf("привет %s %s", name, second);
 
     return 0;
 }
