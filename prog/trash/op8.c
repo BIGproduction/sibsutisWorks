@@ -12,7 +12,7 @@ int main() {
 
     printf("все числа в массиве: ");
     for (int i = 0; i < 5; i++) {
-        printf("%d ", nums[i]);
+        printf("%d ", i);
     }
     return 0;
 }
