@@ -8,6 +8,6 @@ int main() {
         scanf("%d", &nums[num]);
         sum += nums[num];
     }
-    printf("все числа в массиве: %d", nums[num];
+    printf("все числа в массиве: %d", nums[num]);
     printf("сумма чисел массива: %d", sum);
 }
