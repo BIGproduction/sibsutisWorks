@@ -11,7 +11,7 @@ int main() {
 
     printf("привет %s %s\n", name, second);
 
-    int len1 = streln(name);
+    int len1 = strlen(name);
     int len2 = strlen(second);
     int total = len1 + len2;
 
