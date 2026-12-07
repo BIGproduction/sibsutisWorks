@@ -19,7 +19,7 @@ int main() {
     printf("длинна фамиллии: %d\n", len2);
     printf("суммарная длина: %d\n", total);
 
-    printf("разбив на символы: ");
+    printf("разбив на символы имени: ");
     for (int num1 = 0; name[num1] != '\0'; num1++) {
         printf("%c ", name[num1]);
     }
