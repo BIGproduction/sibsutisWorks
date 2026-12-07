@@ -29,7 +29,7 @@ void print_int(int num, FILE *out) {
     int i = 0;
     while (num > 0) {
         buf[i++] = (num % 10) + '0';
-        num /= 10;
+        num /= 10;int my_strlen(const char *str);
     }
     while (i > 0) {
         putc(buf[--i], out);
