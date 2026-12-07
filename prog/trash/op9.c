@@ -13,7 +13,7 @@ int main() {
 
     int len1 = streln(name);
     int len2 = strlen(second);
-    int total = strlen(name + second);
+    int total = len1 + len2;
 
     printf("длина имени: %d\n", len1);
     printf("длинна фамиллии: %d\n", len2);
