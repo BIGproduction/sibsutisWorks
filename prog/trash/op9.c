@@ -9,7 +9,7 @@ int main() {
     printf("введите фамилию: ");
     scanf("%s", second);
 
-    printf("привет %s %s", name, second);
+    printf("привет %s %s\n", name, second);
 
     for (int num1 = 0; name[num1] != '\0'; num1++) {
         printf("%c ", name[num1]);
