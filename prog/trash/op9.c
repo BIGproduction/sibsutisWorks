@@ -11,5 +11,9 @@ int main() {
 
     printf("привет %s %s", name, second);
 
+    for (int num1 = 0; name[i] != '\0'; i++) {
+        printf("%c ", name[i]);
+    }
+
     return 0;
 }
