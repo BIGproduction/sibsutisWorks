@@ -31,7 +31,6 @@ int my_is_digit(unsigned char c) {
     return(c >= '0' && c <= '9');
 }
 
-/* Вывод строки посимвольно (замена fputs) */
 void print_string(const char *s, FILE *out) {
     while (*s) {
         putc(*s, out);
